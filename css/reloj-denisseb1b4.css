@@ -1,0 +1,171 @@
+/* MARK: DENISSE - Reloj floral victoriano */
+body.model-leti .count-section.reloj-victoria {
+  --rv-clock-size: clamp(270px, 68vw, 350px);
+  --rv-clock-art-height: calc(var(--rv-clock-size) * 1.28);
+  --rv-clock-y: 34px;
+  --rv-box-size: clamp(60px, 16vw, 76px);
+  --rv-stage-height: calc(var(--rv-clock-y) + var(--rv-clock-art-height) + 276px);
+  min-height: auto;
+  padding: 0 0 18px;
+  overflow: visible;
+}
+
+body.model-leti .count-section.reloj-victoria::before,
+body.model-leti .count-section.reloj-victoria::after,
+body.model-leti .count-section.reloj-victoria .rv-clock-stage::before,
+body.model-leti .count-section.reloj-victoria .rv-clock-hands,
+body.model-leti .count-section.reloj-victoria .rv-pendulo,
+body.model-leti .count-section.reloj-victoria .text-button {
+  display: none;
+}
+
+body.model-leti .count-section.reloj-victoria .eyebrow,
+body.model-leti #countdown-title {
+  margin: 0 0 12px;
+  color: #fff8e8;
+  font-family: "subtitulos", Georgia, serif;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(71, 0, 0, 0.42);
+}
+
+body.model-leti .count-section.reloj-victoria .rv-img:not(.rv-img--frame) {
+  display: none !important;
+}
+
+body.model-leti .count-section.reloj-victoria .rv-img--frame {
+  top: var(--rv-clock-y);
+  z-index: 3;
+  width: var(--rv-clock-size);
+  height: var(--rv-clock-art-height);
+  background-size: contain;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 12px 16px rgba(56, 0, 0, 0.28));
+}
+
+body.model-leti .count-section.reloj-victoria .countdown {
+  top: calc(var(--rv-clock-y) + var(--rv-clock-art-height) + 58px);
+  z-index: 5;
+  width: min(228px, 68vw);
+  height: 156px;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.model-leti .count-section.reloj-victoria .countdown::before,
+body.model-leti .count-section.reloj-victoria .countdown::after {
+  display: none;
+}
+
+body.model-leti .count-section.reloj-victoria .count-box {
+  width: var(--rv-box-size);
+  height: var(--rv-box-size);
+  gap: 2px;
+  border: 1px solid rgba(255, 248, 226, 0.92);
+  background: radial-gradient(circle at 35% 22%, #fff, #fff4d5 62%, #e5ac59 100%);
+  box-shadow: 0 7px 16px rgba(91, 0, 0, 0.22), inset 0 0 0 4px rgba(255, 255, 255, 0.52);
+}
+
+body.model-leti .count-section.reloj-victoria .count-box strong {
+  color: #a30000;
+  font-family: var(--font-numeros);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  line-height: 0.85;
+}
+
+body.model-leti .count-section.reloj-victoria .count-box span {
+  color: #980000;
+  font-family: "subtitulos", Georgia, serif;
+  font-size: clamp(0.46rem, 1.8vw, 0.62rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+body.model-leti .count-section.reloj-victoria .count-box:nth-child(1) { left: 50%; top: 0; }
+body.model-leti .count-section.reloj-victoria .count-box:nth-child(2) { right: 18%; top: 48%; }
+body.model-leti .count-section.reloj-victoria .count-box:nth-child(3) { left: 50%; bottom: 0; }
+body.model-leti .count-section.reloj-victoria .count-box:nth-child(4) { left: 18%; top: 48%; }
+
+@media (max-width: 430px) {
+  body.model-leti .count-section.reloj-victoria {
+    --rv-clock-size: min(64vw, 240px);
+    --rv-clock-y: 0px;
+    --rv-stage-height: calc(var(--rv-clock-y) + var(--rv-clock-art-height) + 276px);
+  }
+}
+
+/* =========================================================
+   FIX "FALTAN": contador 2x2 dentro del marco floral
+   (antes las 4 cajas quedaban en rombo sobre el fondo)
+   ========================================================= */
+body.model-leti .count-section.reloj-victoria {
+  --rv-stage-height: calc(var(--rv-clock-y) + var(--rv-clock-art-height) + 24px);
+  padding-bottom: 28px;
+}
+
+body.model-leti .count-section.reloj-victoria .countdown {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--rv-clock-y) + var(--rv-clock-art-height) * 0.5);
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(2, var(--rv-box-size));
+  grid-auto-rows: var(--rv-box-size);
+  gap: 10px;
+  justify-content: center;
+  align-content: center;
+  width: auto;
+  height: auto;
+}
+
+body.model-leti .count-section.reloj-victoria .count-box,
+body.model-leti .count-section.reloj-victoria .count-box:nth-child(n) {
+  position: relative;
+  inset: auto;
+  left: auto;
+  right: auto;
+  top: auto;
+  bottom: auto;
+  transform: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+@media (max-width: 430px) {
+  body.model-leti .count-section.reloj-victoria {
+    --rv-box-size: clamp(54px, 15vw, 62px);
+    --rv-stage-height: calc(var(--rv-clock-y) + var(--rv-clock-art-height) + 16px);
+  }
+}
+
+/* Título "Faltan": centrado, sin desplazamiento ni fondo */
+body.model-leti .count-section.reloj-victoria .eyebrow,
+body.model-leti .count-section.reloj-victoria #countdown-title {
+  position: static;
+  top: auto;
+  left: auto;
+  transform: none !important;
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0.06em;
+  color: #fff8e8;
+}
